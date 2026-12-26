@@ -1,5 +1,5 @@
 /**
- * SAMPLE photos for client review (free Unsplash licence, sources in PHOTO-CREDITS.md).
+ * SAMPLE photos and video for client review (free Unsplash and Pexels licences, sources in PHOTO-CREDITS.md).
  *
  * To change one: put the new file in public/photos under the same name, then update its `alt`.
  * `focus` is the point that stays in view when the photo is cropped: "left% top%".
@@ -14,9 +14,9 @@ const photo = (file: string, alt: string, focus?: string): Photo => ({ src: `/ph
  * it shows until the film plays, and instead of it when motion is turned off.
  */
 export const heroFilm = {
-  wide: "/video/hero.mp4", small: "/video/hero-small.mp4", seconds: 10.5,
-  poster: { src: "/video/hero-poster.jpg", alt: "People in printed T-shirts", focus: "50% 25%" } as Photo,
-  smallPoster: { src: "/video/hero-small-poster.jpg", alt: "People in printed T-shirts" } as Photo,
+  wide: "/video/hero.mp4", small: "/video/hero-small.mp4", seconds: 12,
+  poster: { src: "/video/hero-poster.jpg", alt: "Man in a white T-shirt in front of a graffiti wall", focus: "50% 10%" } as Photo,
+  smallPoster: { src: "/video/hero-small-poster.jpg", alt: "Man in a white T-shirt in front of a graffiti wall" } as Photo,
 };
 
 export const photos = {
