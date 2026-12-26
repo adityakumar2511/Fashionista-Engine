@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand: sampled from the Fashionista Engine logo */
+  --color-ink: #00142d;
+  --color-ink-2: #0a2547;
+  --color-gold: #fdb000;
+  --color-gold-soft: #ffe3a1;
+  --color-mist: #f3f5f8;
+  --color-line: #d9e0e9;
+  --color-steel: #4a5a71;
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-figtree), sans-serif;
+
+  --shadow-card: 0 3px 8px rgb(0 20 45 / 0.12);
+  --shadow-lift: 0 10px 30px rgb(0 20 45 / 0.16);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@layer base {
+  /* On the targets, not on html: scroll-padding makes the page jump while typing in the sticky search */
+  [id] { scroll-margin-top: 116px; }
+  body { @apply bg-white font-sans text-ink antialiased; overflow-x: clip; }
+  button, summary, label[for] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; box-shadow: 0 0 0 2px var(--color-ink); }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(0 20 45 / 0.62); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1425px] px-4 md:px-11; }
+
+  /* The slant of the logo's "F" bars is the one shape used for every action. */
+  .slant, .btn { position: relative; isolation: isolate; }
+  .slant::before, .btn::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 3px;
+    background: var(--slant-bg, var(--color-gold)); border: 1px solid var(--slant-line, transparent);
+    transform: skewX(-12deg); transition: background-color 0.18s, border-color 0.18s;
+  }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 px-7 font-display text-sm font-bold text-ink; }
+  .btn:hover { --slant-bg: #ffc53d; }
+  .btn-ink { --slant-bg: var(--color-ink); @apply text-white; }
+  .btn-ink:hover { --slant-bg: var(--color-ink-2); }
+
+  .shop-link { @apply inline-block font-display text-base font-bold; background: linear-gradient(var(--color-gold), var(--color-gold)) 0 100% / 34% 3px no-repeat; padding-bottom: 5px; transition: background-size 0.3s var(--ease-out-soft); }
+  .shop-link:hover, .group:hover .shop-link { background-size: 100% 3px; }
+
+  .round-btn { @apply grid size-10 place-items-center rounded-full bg-white text-ink shadow-card transition-colors hover:bg-gold; }
+
+  .rail { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail > * { flex: none; scroll-snap-align: start; }
+}
+
+/* Hero: the photo is cut along the slant of the logo's F, with a thin stripe on the cut.
+   Phones cut along the bottom and keep 290px for the copy; wider screens cut down the side. */
+.hero-cut { position: absolute; inset: 0 0 auto; height: calc(100% - 290px); overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+.hero-stripe { height: calc(100% - 282px); }
+@media (min-width: 768px) {
+  .hero-cut { inset: 0 auto 0 0; width: 64%; height: auto; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); }
+  .hero-cut.is-flip { inset: 0 0 0 auto; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  .hero-stripe { width: calc(64% + 14px); }
+}
+
+/* Photo and copy settle in when their slide becomes active.
+   Movement only, no fade, so a slide is never blank while it is being dragged. */
+.hero .copy > * { transition: transform 0.8s var(--ease-out-soft); transform: translate3d(0, 22px, 0); }
+.hero .shot { transition: transform 1.4s var(--ease-out-soft); transform: scale(1.07); }
+.hero .swiper-slide-active .shot { transform: none; }
+.hero .swiper-slide-active .copy > * { transform: none; transition-delay: calc(0.12s + var(--i, 0) * 0.07s); }
+
+/* Slide widths before Swiper starts, so nothing jumps on load */
+.looks .swiper-slide { width: 76%; }
+@media (min-width: 768px) { .looks .swiper-slide { width: 33.333%; } }
+@media (min-width: 1024px) { .looks .swiper-slide { width: 20%; } }
+
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes swap { from { transform: scale(0.95) rotate(-2.5deg); } }
+dialog[open] { animation: pop 0.24s var(--ease-out-soft); }
+.animate-pop { animation: pop 0.24s var(--ease-out-soft); }
+.animate-swap { animation: swap 0.45s var(--ease-out-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
