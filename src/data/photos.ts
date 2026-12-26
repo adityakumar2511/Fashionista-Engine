@@ -8,8 +8,18 @@ export type Photo = { src: string; alt: string; focus?: string };
 
 const photo = (file: string, alt: string, focus?: string): Photo => ({ src: `/photos/${file}.jpg`, alt, focus });
 
+/**
+ * The film on the first hero slide: full width, no text on it.
+ * `wide` is for laptops (about 2:1), `small` is upright for phones (about 2:3). Each poster is that film's first frame;
+ * it shows until the film plays, and instead of it when motion is turned off.
+ */
+export const heroFilm = {
+  wide: "/video/hero.mp4", small: "/video/hero-small.mp4", seconds: 10.5,
+  poster: { src: "/video/hero-poster.jpg", alt: "People in printed T-shirts", focus: "50% 25%" } as Photo,
+  smallPoster: { src: "/video/hero-small-poster.jpg", alt: "People in printed T-shirts" } as Photo,
+};
+
 export const photos = {
-  heroIdea: photo("hero-idea", "Man and woman in printed T-shirts beside a yellow painted wall", "42% 30%"),
   heroOversized: photo("hero-oversized", "Two friends in loose white printed T-shirts", "50% 25%"),
   heroCrew: photo("hero-crew", "A big group in matching purple tops cheering on a beach", "50% 60%"),
   heroCouple: photo("hero-couple", "Smiling couple in matching mustard yellow", "72% 25%"),
